@@ -13,6 +13,7 @@ Service Schema Validation ensures that service configurations adhere to defined 
 3. **Compatibility Checking**: Verify schema version compatibility for service configurations
 4. **Dependency Validation**: Ensure service dependencies are correctly specified
 5. **Error Reporting**: Provide detailed error messages for validation failures
+6. **Schema Extensibility**: Allow for addition of arbitrary metadata without code changes
 
 ## Component Diagram
 
@@ -49,9 +50,11 @@ classDiagram
         +String version
         +Option~String~ description
         +Option~String~ owner
+        +Option~String~ documentation_url
         +ServiceType service_type
         +Vec~Endpoint~ endpoints
         +Option~Vec~Dependency~~ dependencies
+        +HashMap~String, Value~ metadata
     }
     
     class ServiceType {
@@ -169,6 +172,7 @@ The `ServiceSchema` struct will provide a JSON Schema compatible model for valid
 ```rust
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 
 /// Schema for a service configuration
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
@@ -181,12 +185,17 @@ pub struct ServiceSchema {
     pub description: Option<String>,
     /// Owner of the service
     pub owner: Option<String>,
+    /// Documentation URL for the service
+    pub documentation_url: Option<String>,
     /// Service type
     pub service_type: ServiceType,
     /// Service endpoints
     pub endpoints: Vec<Endpoint>,
     /// Dependencies on other services
     pub dependencies: Option<Vec<Dependency>>,
+    /// Extensible metadata for additional attributes
+    #[serde(default)]
+    pub metadata: HashMap<String, serde_json::Value>,
 }
 
 // Additional supporting types...
@@ -327,4 +336,69 @@ pub enum Error {
 
 ## Status
 
-This design is currently **Proposed** and awaiting implementation. 
+This design is currently **Proposed** and awaiting implementation.
+
+## Schema Extensibility
+
+The service schema design takes a hybrid approach to extensibility, balancing type safety with flexibility:
+
+### Core Fields vs. Extensible Metadata
+
+1. **Core Fields**: Properties that are fundamental to service definition or commonly used across most services are defined as explicit fields in the `ServiceSchema` struct:
+   - Required fields like `name`, `version`, and `service_type`
+   - Common optional fields like `description`, `owner`, and `documentation_url`
+
+2. **Extensible Metadata**: A generic metadata map allows for arbitrary key-value pairs without requiring schema changes:
+   ```rust
+   #[serde(default)]
+   pub metadata: HashMap<String, serde_json::Value>
+   ```
+
+### Benefits of the Hybrid Approach
+
+- **Type Safety for Common Fields**: Most frequently used fields have explicit types
+- **Documentation and Discovery**: Core fields are self-documenting in the code
+- **IDE Support**: Developers get autocompletion for common fields
+- **Future-Proofing**: New attributes can be added without code changes via the metadata map
+- **Migration Path**: Commonly used metadata fields can be promoted to explicit fields in future versions
+
+### Example Service Configuration
+
+```yaml
+# Core fields
+name: "payment-service"
+version: "2.1.0"
+service_type: "rest"
+description: "Handles payment processing"
+owner: "Finance Team"
+documentation_url: "https://docs.example.com/payment-service"
+
+# Endpoints
+endpoints:
+  - name: "Process Payment"
+    path: "/api/payments"
+    method: "POST"
+
+# Dependencies
+dependencies:
+  - service: "user-service"
+    version_constraint: ">=1.0.0"
+    required: true
+
+# Extended metadata (arbitrary key-value pairs)
+metadata:
+  team_slack_channel: "#team-payments"
+  on_call_rotation_id: "payments-oncall"
+  deployment_priority: 2
+  compliance_level: "PCI-DSS"
+  performance_sla_ms: 200
+```
+
+### Validation Approach
+
+The validation system handles both core fields and metadata:
+
+1. **Core Field Validation**: Validated through JSON Schema derived from the `ServiceSchema` struct
+2. **Metadata Validation**:
+   - Basic type validation through JSON Schema (ensuring it's a map of string keys to valid JSON values)
+   - Optional additional validation through custom validators for specific metadata keys
