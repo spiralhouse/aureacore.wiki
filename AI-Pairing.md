@@ -16,7 +16,8 @@ AureaCore is a service catalog component of the broader phicd project (https://g
 ### Tools and Configuration
 - Operating System: darwin 24.3.0
 - Shell: /bin/zsh
-- GitHub CLI: Installed and authenticated
+- GitHub MCP: Available in Cursor for GitHub operations (preferred)
+- GitHub CLI: Installed and authenticated (alternative)
 - Workspace: /Users/$USER/Projects/aureacore
 - Dev Container: Available and recommended for development
 
@@ -77,13 +78,34 @@ The project documentation is maintained in the GitHub Wiki, which is a separate 
 4. Include comprehensive PR descriptions
 
 ### PR Creation Guidelines
-- Use `gh pr create` for creating PRs
-- For PR descriptions with line breaks, use one of these approaches:
+- Use GitHub MCP for creating PRs (preferred method)
+- When using GitHub MCP, structure your pull request with:
+  - A clear title following conventional commit format (e.g., "feat(schema): implement service schema validation")
+  - A comprehensive description with:
+    - Summary section that briefly explains the changes
+    - Detailed list of specific changes
+    - Any additional context or notes
+  - Example:
+  ```
+  # Feature Title
+  
+  Brief summary of what the feature does
+  
+  ## Changes
+  - Added X functionality
+  - Fixed Y issue
+  - Improved Z performance
+  
+  ## Additional Context
+  Any other important information or considerations
+  ```
+
+- Alternatively, GitHub CLI can be used with:
   ```bash
-  # Approach 1: Using echo -e (preferred)
+  # Using echo -e
   echo -e "Title\n\nDescription with proper line breaks\n- Point 1\n- Point 2" | gh pr create --title "type: descriptive title" -F -
 
-  # Approach 2: Using temporary files
+  # Using temporary files
   cat > pr-description.txt << EOL
   Your PR description here
   EOL
@@ -244,7 +266,20 @@ git checkout -b feature/descriptive-name
 
 ### Creating a PR
 ```bash
-# Create PR with echo -e (preferred method)
+# Create PR with GitHub MCP (preferred method)
+# Use the mcp_github_create_pull_request function with:
+# - owner: Repository owner (username or organization)
+# - repo: Repository name
+# - title: Descriptive PR title following conventional commits
+# - head: Branch with your changes
+# - base: Branch to merge into (usually main)
+# - body: Detailed PR description
+```
+
+OR
+
+```bash
+# Alternative: Create PR with GitHub CLI
 echo -e "Summary of changes\n\nDetailed description of changes:\n- Change 1\n- Change 2\n\nAdditional context or notes" | gh pr create --title "type: descriptive title" -F -
 ```
 
