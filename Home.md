@@ -8,6 +8,7 @@ Welcome to the AureaCore Wiki! Here you'll find comprehensive documentation abou
 * [Architecture](Architecture) - System architecture and design
   * [Service Registry](Service-Registry)
   * [Schema Module](Schema-Module)
+  * [Service Schema Validation](Service-Schema-Validation)
 * [Guides](Guides) - How-to guides for common tasks
 * [API Documentation](API-Documentation) - API reference
 * [Development](Development) - Development and contribution guidelines

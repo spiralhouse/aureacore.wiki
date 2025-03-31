@@ -6,6 +6,7 @@
   * [Overview](Architecture)
   * [Service Registry](Service-Registry)
   * [Schema Module](Schema-Module)
+  * [Service Schema Validation](Service-Schema-Validation)
 * **User Guides**
   * [Overview](Guides)
 * **API Documentation**

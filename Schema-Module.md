@@ -92,7 +92,7 @@ println!("Default namespace: {}", config.global.default_namespace);
 
 ## Future Enhancements
 
-1. **Service Schema**: Implementation of service-specific schema validation
+1. **Service Schema**: Implementation of service-specific schema validation (See [Service Schema Validation](Service-Schema-Validation))
 2. **Schema Versioning**: Version migration support for configuration updates
 3. **Custom Validators**: Additional validation rules beyond JSON Schema
 4. **Caching**: Schema compilation caching for improved performance
