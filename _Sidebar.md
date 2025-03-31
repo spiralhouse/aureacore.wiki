@@ -14,6 +14,7 @@
   * [Implementation Plan](Implementation-Plan)
   * [Contributing](Contributing)
   * [Release Process](Release-Process)
+  * [Testing GitHub Actions](Testing-GitHub-Actions)
   * [AI Pairing](AI-Pairing)
 * **Design Records**
   * [ADR Index](Architecture-Decision-Records)
