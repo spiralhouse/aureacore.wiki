@@ -13,6 +13,7 @@
 * **Development**
   * [Implementation Plan](Implementation-Plan)
   * [Contributing](Contributing)
+  * [Release Process](Release-Process)
   * [AI Pairing](AI-Pairing)
 * **Design Records**
   * [ADR Index](Architecture-Decision-Records)

@@ -12,6 +12,7 @@ Welcome to the AureaCore Wiki! Here you'll find comprehensive documentation abou
 * [API Documentation](API-Documentation) - API reference
 * [Development](Development) - Development and contribution guidelines
   * [Implementation Plan](Implementation-Plan) - Phased approach with milestones and tasks
+  * [Release Process](Release-Process) - Semantic versioning and automated releases
   * [AI Pairing](AI-Pairing) - Guidelines for AI-assisted development
 * [Architecture Decision Records](Architecture-Decision-Records) - Records of architecture decisions
 
