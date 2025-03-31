@@ -195,6 +195,52 @@ mod tests {
 }
 ```
 
+### Design-First Development
+
+AureaCore follows a design-first approach to feature development. Before writing any implementation code:
+
+1. **Always Start with a Design Document**
+   - For any new feature or significant change, create a design document first
+   - Design documents should be stored in the Wiki repository
+   - Follow the standard design document template (see Design-Document-Template)
+
+2. **Design Document Components**
+   - Problem statement and goals
+   - Proposed solution and alternatives considered
+   - Architecture and component diagrams
+   - API specifications
+   - Data models and schemas
+   - Implementation plan and milestones
+   - Testing strategy
+
+3. **Review Process**
+   - All design documents must be reviewed before implementation begins
+   - Solicit feedback from stakeholders and team members
+   - Address concerns and iterate on the design as needed
+   - Document important design decisions with rationale
+
+4. **Implementation Following Design**
+   - Implementation should follow the approved design document
+   - Any significant deviations should be discussed and documented
+   - Update the design document if changes are needed during implementation
+
+5. **Design Document as a Living Artifact**
+   - Keep design documents updated as implementation progresses
+   - Add links to related PRs and issues
+   - Document lessons learned after implementation
+
+If a design document doesn't exist for a feature you're working on:
+1. Pause implementation
+2. Create a design document according to the template
+3. Seek review and approval
+4. Only then proceed with implementation
+
+This design-first approach ensures that:
+- Implementation is well-thought-out
+- Stakeholders have input before significant work begins
+- Documentation exists for future reference
+- The team shares a common understanding of the feature
+
 ### Documentation Standards
 - Use markdown for all documentation
 - Include links to related documents
