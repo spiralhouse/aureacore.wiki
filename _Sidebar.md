@@ -1,0 +1,17 @@
+## AureaCore Wiki
+
+* [Home](Home)
+* [Getting Started](Getting-Started)
+* **Architecture**
+  * [Overview](Architecture)
+  * [Service Registry](Service-Registry)
+  * [Schema Module](Schema-Module)
+* **User Guides**
+  * [Overview](Guides)
+* **API Documentation**
+  * [Overview](API-Documentation)
+* **Development**
+  * [Contributing](Contributing)
+  * [AI Pairing](AI-Pairing)
+* **Design Records**
+  * [ADR Index](Architecture-Decision-Records)
