@@ -11,6 +11,7 @@
 * **API Documentation**
   * [Overview](API-Documentation)
 * **Development**
+  * [Implementation Plan](Implementation-Plan)
   * [Contributing](Contributing)
   * [AI Pairing](AI-Pairing)
 * **Design Records**
