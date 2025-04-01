@@ -24,9 +24,9 @@ This document outlines the phased implementation approach for AureaCore, definin
 - ✅ Add comprehensive validation error handling
 - ✅ Enhance mock testing framework for improved reliability
 
-### Milestone 1.3: Dependency Management
-- ⬜ Define dependency model and interfaces
-- ⬜ Implement dependency tracking between services
+### Milestone 1.3: Dependency Management (In Progress)
+- ✅ Define dependency model and interfaces
+- 🔄 Implement dependency tracking between services
 - ⬜ Add dependency graph validation
 - ⬜ Detect and report circular dependencies
 - ⬜ Implement dependency resolution order
