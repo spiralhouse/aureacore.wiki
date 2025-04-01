@@ -17,11 +17,11 @@ This document outlines the phased implementation approach for AureaCore, definin
 - ✅ Implement root configuration schema validation
 - ✅ **Enhance service status management with timestamps** [PR #22]
 - ✅ Improve validation summary with warning tracking and organization [PR #38]
-- 🔄 Implement schema validation in Service.validate() method
-- ⬜ Add service-specific schema validation
-- ⬜ Add schema version compatibility checks
-- 🔄 Implement validation flow across registry
-- 🔄 Add comprehensive validation error handling
+- ✅ Implement schema validation in Service.validate() method
+- 🔄 Add service-specific schema validation for custom service types
+- 🔄 Add schema version compatibility checks for major/minor versions
+- ✅ Implement validation flow across registry
+- ✅ Add comprehensive validation error handling
 - ✅ Enhance mock testing framework for improved reliability
 
 ### Milestone 1.3: Dependency Management
@@ -173,10 +173,10 @@ This document outlines the phased implementation approach for AureaCore, definin
 
 ## Next Immediate Tasks
 
-1. Continue the Schema Validation milestone:
-   - Complete the implementations of Service.validate() method 
-   - Add version compatibility checking
-   - Complete validation flow and error handling across the registry
+1. Complete the Schema Validation milestone:
+   - Enhance version compatibility checking with better warnings for minor version differences
+   - Add specific validation for different service types (REST, GraphQL, etc.)
+   - Add more comprehensive tests for edge cases
 
 2. Start the Dependency Management milestone:
    - Define dependency model
