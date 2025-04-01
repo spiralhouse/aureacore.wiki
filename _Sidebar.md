@@ -7,6 +7,7 @@
   * [Service Registry](Service-Registry)
   * [Schema Module](Schema-Module)
   * [Service Schema Validation](Service-Schema-Validation)
+  * [Dependency Management](Dependency-Management)
 * **User Guides**
   * [Overview](Guides)
 * **API Documentation**
