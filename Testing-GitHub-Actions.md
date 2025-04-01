@@ -52,6 +52,13 @@ echo "GITHUB_TOKEN=$(cat .act/.github_token)" > .act/.secrets
 .act/.github_token
 ```
 
+## Available Test Workflows
+
+The repository includes the following test workflows in the `.act` directory:
+
+- `.act/release-test.yml`: Tests the release workflow with simplified steps
+- `.act/changelog-script-test.yml`: Tests the update-changelog.js script that handles CHANGELOG.md updates
+
 ## Creating Test Workflows
 
 For complex workflows, it's helpful to create simplified test versions that mock external actions:
@@ -163,6 +170,27 @@ For Apple M-series chips, always specify the `--container-architecture linux/amd
 act -W .act/release-test.yml -j release --secret-file .act/.secrets --container-architecture linux/amd64
 ```
 
+### Using Event Files
+
+To simulate specific event triggers, create an event JSON file and reference it:
+
+```bash
+# Create event file (e.g., .act/event.json)
+# Example for workflow_run event:
+{
+  "repository": {
+    "name": "aureacore",
+    "full_name": "spiralhouse/aureacore"
+  },
+  "workflow_run": {
+    "conclusion": "success"
+  }
+}
+
+# Run workflow with event file
+act -W .act/release-test.yml --eventpath .act/event.json --container-architecture linux/amd64
+```
+
 ## Tips and Best Practices
 
 1. **Mock Complex Actions**: Replace GitHub Actions with simple shell commands for local testing.
@@ -198,6 +226,10 @@ act -W .act/release-test.yml -j release --secret-file .act/.secrets --container-
 3. **GitHub Token Authentication Error**:
    - Regenerate your GitHub token
    - Ensure it has the necessary scopes (repo, workflow)
+
+4. **Authentication Issues with Third-Party Actions**:
+   - Consider creating mock versions of actions that require authentication
+   - Use environment variables with `--env-file` to provide necessary context
 
 ### Getting Help
 
